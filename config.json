@@ -1,0 +1,103 @@
+{
+  "controlla_catalogo_ogni_minuti": 10,
+  "prodotti": [
+    {
+      "nome": "Console PlayStation®5 - 1TB",
+      "url": "https://www.playstation.com/it-it/ps5/1-tb-disc/product/PSD001-PSDE01929_59-PS5CONSOLEHB2OYE/"
+    },
+    {
+      "nome": "Console PlayStation®5 1 TB - Bundle con due controller wireless DualSense®",
+      "url": "https://www.playstation.com/it-it/ps5/1-tb-disc/product/two-dualsense-wireless-controllers-bundle/"
+    },
+    {
+      "nome": "Console PlayStation®5 Edizione Digitale - 825 GB",
+      "url": "https://www.playstation.com/it-it/ps5/digital-edition-825-gb/product/PSD001-PSDE01916_79-PS5DIGITALKKBAEE/"
+    },
+    {
+      "nome": "PlayStation®5 Edizione Digitale 825 GB - Bundle con due controller wireless DualSense®",
+      "url": "https://www.playstation.com/it-it/ps5/digital-edition-825-gb/product/digital-edition-825-gb-two-dualsense-bundle/"
+    },
+    {
+      "nome": "PlayStation®5 Pro Console",
+      "url": "https://www.playstation.com/it-it/ps5/playstation-5-pro-console/product/PSD001-PSDE01847_03-PS5PROBASEB2ZIVE/"
+    }
+  ],
+  "ignorati": [
+    {
+      "nome": "Bundle Console PlayStation®5 1 TB - Fortnite Flowering Chaos",
+      "url": "https://www.playstation.com/it-it/ps5/1-tb-disc/product/fortnite-flowering-chaos-bundle/"
+    },
+    {
+      "nome": "Bundle Console PlayStation®5 Edizione Digitale 825 GB - EA SPORTS FC™ 26",
+      "url": "https://www.playstation.com/it-it/ps5/digital-edition-825-gb/product/ea-sports-fc-26-bundle/"
+    },
+    {
+      "nome": "Bundle Console PlayStation®5 Edizione Digitale 825 GB - Fortnite Flowering Chaos",
+      "url": "https://www.playstation.com/it-it/ps5/digital-edition-825-gb/product/fortnite-flowering-chaos-bundle/"
+    },
+    {
+      "nome": "Bundle console PlayStation®5 1 TB - EA SPORTS FC™ 26",
+      "url": "https://www.playstation.com/it-it/ps5/1-tb-disc/product/ea-sports-fc-26-bundle/"
+    },
+    {
+      "nome": "Console PlayStation®5 (gruppo modello - slim)*",
+      "url": "https://www.playstation.com/it-it/ps5/ghost-of-yotei-limited-edition-bundle-black/product/playstation-5-console-model-group-slim/"
+    },
+    {
+      "nome": "Console PlayStation®5 - ASTRO BOT Bundle (gruppo modello - slim)*",
+      "url": "https://www.playstation.com/it-it/ps5/ghost-of-yotei-limited-edition-bundle-black/product/astro-bot-bundle/"
+    },
+    {
+      "nome": "Console PlayStation®5 - Bundle con due Controller wireless DualSense™ (gruppo modello - slim)*",
+      "url": "https://www.playstation.com/it-it/ps5/ghost-of-yotei-limited-edition-bundle-black/product/playstation-5-console-two-dualsense-wireless-controllers-bundle/"
+    },
+    {
+      "nome": "Console PlayStation®5 - Call of Duty®: Black Ops 6 Bundle (gruppo modello - slim)*",
+      "url": "https://www.playstation.com/it-it/ps5/ghost-of-yotei-limited-edition-bundle-black/product/call-of-duty-black-ops-6-bundle/"
+    },
+    {
+      "nome": "Console PlayStation®5 - Cobalt Star di Fortnite® Bundle (gruppo modello - slim)*",
+      "url": "https://www.playstation.com/it-it/ps5/ghost-of-yotei-limited-edition-bundle-black/product/fortnite-cobalt-star-bundle/"
+    },
+    {
+      "nome": "Console PlayStation®5 Pro - Pacchetto 30° anniversario in edizione limitata",
+      "url": "https://www.playstation.com/it-it/ps5/playstation-5-pro-console/product/PSD001-PSDE01847_03-PS5PROBASEKUEUNE/"
+    },
+    {
+      "nome": "Console PlayStation®5 edizione digitale (gruppo modello - slim)*",
+      "url": "https://www.playstation.com/it-it/ps5/playstation-digital-edition-console-model-group-slim/product/PSD001-PSDE01834_87-PS5DIGITAL3PVB7E/"
+    },
+    {
+      "nome": "Console PlayStation®5 edizione digitale - ASTRO BOT Bundle (gruppo modello - slim)*",
+      "url": "https://www.playstation.com/it-it/ps5/playstation-digital-edition-console-model-group-slim/product/astro-bot-bundle/"
+    },
+    {
+      "nome": "Console PlayStation®5 edizione digitale - Bundle Call of Duty®: Black Ops 6 Bundle (gruppo modello - slim)*",
+      "url": "https://www.playstation.com/it-it/ps5/playstation-digital-edition-console-model-group-slim/product/call-of-duty-black-ops-6-bundle/"
+    },
+    {
+      "nome": "Console PlayStation®5 edizione digitale - Cobalt Star di Fortnite® Bundle (gruppo modello - slim)*",
+      "url": "https://www.playstation.com/it-it/ps5/playstation-digital-edition-console-model-group-slim/product/fortnite-cobalt-star-bundle/"
+    },
+    {
+      "nome": "Console PlayStation®5 edizione digitale - Pacchetto 30 anniversario in edizione limitata (gruppo modello - slim)*",
+      "url": "https://www.playstation.com/it-it/ps5/playstation-digital-edition-console-model-group-slim/product/30th-anniversary-limited-edition-bundle/"
+    },
+    {
+      "nome": "Pacchetto console PlayStation®5 - Abbonamento di 24 mesi a PlayStation®Plus Premium (gruppo modello - Slim)*",
+      "url": "https://www.playstation.com/it-it/ps5/ghost-of-yotei-limited-edition-bundle-black/product/playstation-5-console-playstation-plus-premium-24-month-subscription-bundle/"
+    },
+    {
+      "nome": "Pacchetto console PlayStation®5 - Ghost of Yōtei™ Gold Limited Edition (gruppo modello - slim)*",
+      "url": "https://www.playstation.com/it-it/ps5/ghost-of-yotei-limited-edition-bundle-black/product/ghost-of-yotei-limited-edition-bundle-gold/"
+    },
+    {
+      "nome": "PlayStation®5 Edizione Digitale 825GB - Marvel's Wolverine Battle Yellow Limited Edition Bundle",
+      "url": "https://www.playstation.com/it-it/ps5/digital-edition-825-gb/product/marvels-wolverine-battle-yellow-limited-edition-bundle/"
+    },
+    {
+      "nome": "PlayStation®5 edizione digitale - Bundle con due Controller wireless DualSense™ (gruppo modello - slim)*",
+      "url": "https://www.playstation.com/it-it/ps5/playstation-digital-edition-console-model-group-slim/product/playstation-5-digital-edition-two-dualsense-wireless-controllers-bundle/"
+    }
+  ]
+}
