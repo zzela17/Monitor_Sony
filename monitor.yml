@@ -1,0 +1,81 @@
+name: Monitor Sony PS5
+
+# Come funziona: ogni esecuzione resta accesa quasi 6 ore (il massimo di GitHub)
+# e controlla il sito Sony ogni 20-30 secondi (ogni 10-15 dalle 8:30 alle 10:30).
+# Prima di chiudersi avvia da sola l'esecuzione successiva, così la catena non
+# si ferma mai. La pianificazione oraria serve solo da riserva.
+
+on:
+  schedule:
+    - cron: "47 * * * *"
+  workflow_dispatch:
+    inputs:
+      test_notifica:
+        description: "Invia una notifica di prova su Telegram"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: sony-monitor
+  cancel-in-progress: ${{ github.event_name == 'workflow_dispatch' && github.triggering_actor != 'github-actions[bot]' }}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      DURATA_SECONDI: 20400   # 5 ore e 40 minuti
+      PAUSA_SECONDI: 20       # pausa tra un giro di controlli e il successivo
+      PAUSA_MATTINA: 10       # pausa più corta nella fascia dei restock
+      MATTINA_DALLE: "0830"   # ora italiana, formato HHMM
+      MATTINA_ALLE: "1030"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Notifica di prova
+        if: ${{ inputs.test_notifica }}
+        env:
+          TEST_NOTIFICA: "true"
+          DRY_RUN: "1"
+        run: python monitor.py
+
+      - name: Controlla il sito Sony (in ciclo)
+        run: |
+          git config user.name "sony-monitor"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          fine=$((SECONDS + DURATA_SECONDI))
+          giro=0
+          while [ "$SECONDS" -lt "$fine" ]; do
+            giro=$((giro + 1))
+            echo "::group::Controllo n. $giro ($(date -u +%H:%M:%S) UTC)"
+            python monitor.py || echo "Controllo fallito, riprovo al prossimo giro"
+            if [[ -n "$(git status --porcelain state.json)" ]]; then
+              git add state.json
+              git commit -q -m "Aggiorna stato monitor [skip ci]"
+              git pull -q --rebase --autostash || true
+              git push -q || echo "Push non riuscito, riprovo al prossimo giro"
+            fi
+            echo "::endgroup::"
+            ora=$(TZ=Europe/Rome date +%H%M)
+            if [[ "$ora" > "$MATTINA_DALLE" || "$ora" == "$MATTINA_DALLE" ]] && [[ "$ora" < "$MATTINA_ALLE" ]]; then
+              sleep "$PAUSA_MATTINA"
+            else
+              sleep "$PAUSA_SECONDI"
+            fi
+          done
+
+      - name: Avvia l'esecuzione successiva
+        if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run monitor.yml --ref main --repo "$GITHUB_REPOSITORY"
